@@ -16,11 +16,8 @@ return new class extends Migration
             $table->bigIncrements('id');
             $table->string('first_name', 100)->comment('Ad');
             $table->string('last_name', 100)->comment('Soyad');
-            $table->string('email', 255)->unique()->comment('E-posta adresi');
-            $table->string('national_id', 50)->unique()->nullable()->comment('TC Kimlik No');
-            $table->string('country', 100)->nullable()->comment('Ülke');
-            $table->string('city', 100)->nullable()->comment('Şehir');
-            $table->string('district', 100)->nullable()->comment('İlçe');
+            $table->string('email', 255)->comment('E-posta adresi'); // unique kısıtlaması kaldırıldı
+            $table->string('national_id', 50)->nullable()->comment('TC Kimlik No'); // unique kısıtlaması kaldırıldı
             $table->string('currency', 10)->nullable()->comment('Para birimi');
             $table->string('phone', 20)->nullable()->comment('Telefon numarası');
             $table->date('birth_date')->nullable()->comment('Doğum tarihi');
@@ -31,7 +28,7 @@ return new class extends Migration
             $table->foreignId('city_id')->nullable()->constrained('cities')->onDelete('set null');
             $table->foreignId('district_id')->nullable()->constrained('districts')->onDelete('set null');
             
-            // Indexes for better performance
+            // Basic indexes for better performance
             $table->index('first_name');
             $table->index('last_name');
             $table->index('email');
@@ -40,6 +37,12 @@ return new class extends Migration
             $table->index('city_id');
             $table->index('district_id');
             $table->index('birth_date');
+            $table->index('created_at');
+            
+            // Composite indexes for common queries
+            $table->index(['first_name', 'last_name'], 'idx_people_full_name');
+            $table->index(['country_id', 'city_id'], 'idx_people_country_city');
+            $table->index(['created_at', 'country_id'], 'idx_people_created_country');
         });
         
         // Add check constraints using raw SQL (only for PostgreSQL)

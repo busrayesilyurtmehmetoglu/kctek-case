@@ -9,7 +9,7 @@ php artisan migrate:status
 
 # Mevcut kişi verilerini temizle (opsiyonel)
 echo "Mevcut kişi verileri temizleniyor..."
-php artisan tinker --execute="App\Models\People::truncate();"
+# php artisan tinker --execute="App\Models\People::truncate();"
 
 # Seeder'ı çalıştır
 echo "10 milyon kayıt için PeopleSeeder çalıştırılıyor..."

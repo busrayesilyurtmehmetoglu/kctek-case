@@ -28,14 +28,12 @@ class PeopleSeeder extends Seeder
         // Performance optimizations for large datasets
         $this->command->info("Preparing for large dataset insertion...");
         
-        // Disable indexes temporarily for faster insertion
-        DB::statement('SET autocommit = 0;');
-        DB::statement('SET unique_checks = 0;');
-        DB::statement('SET foreign_key_checks = 0;');
+        // Disable indexes temporarily for faster insertion (PostgreSQL compatible)
         DB::statement('SET session_replication_role = replica;');
+        DB::beginTransaction();
         
-        $batchSize = 10000; // Daha büyük batch size için performans
-        $totalRecords = 10000000; // 10 milyon kayıt
+        $batchSize = 5000; // Büyük batch size için 2 milyon kayıt
+        $totalRecords = 2000000; // 2 milyon kayıt
         
         $this->command->info("Starting to generate {$totalRecords} people records...");
         
@@ -46,14 +44,16 @@ class PeopleSeeder extends Seeder
         $records = [];
         $startTime = microtime(true);
         
+        $startIndex = 1000000; // Büyük başlangıç değeri
         for ($i = 0; $i < $totalRecords; $i++) {
+            $currentIndex = $startIndex + $i;
             $records[] = [
                 'first_name' => $faker->firstName(),
                 'last_name' => $faker->lastName(),
-                'email' => $faker->unique()->safeEmail(),
-                'national_id' => $faker->unique()->numerify('##########'), // 10 haneli TC kimlik
+                'email' => 'user' . $currentIndex . '@example.com', // Basit email formatı
+                'national_id' => '1234567890' . str_pad($currentIndex, 6, '0', STR_PAD_LEFT), // Basit TC formatı
                 'currency' => 'TRY', // Türk Lirası
-                'phone' => $faker->numerify('+90 5## ### ## ##'),
+                'phone' => '+90 5' . str_pad($i % 1000000, 6, '0', STR_PAD_LEFT),
                 'birth_date' => $faker->dateTimeBetween('-80 years', '-18 years'),
                 'country_id' => $countries->random()->id,
                 'city_id' => $cities->random()->id,
@@ -88,9 +88,6 @@ class PeopleSeeder extends Seeder
         
         // Re-enable all checks and commit
         DB::statement('SET session_replication_role = DEFAULT;');
-        DB::statement('SET foreign_key_checks = 1;');
-        DB::statement('SET unique_checks = 1;');
-        DB::statement('SET autocommit = 1;');
         DB::commit();
         
         $endTime = microtime(true);
