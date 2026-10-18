@@ -1,4 +1,4 @@
-# KCTEK Case - People Management System
+# People Management System
 
 Modern bir kişi yönetim sistemi. Laravel backend API ve React frontend ile geliştirilmiş, kullanıcı dostu arayüz ve güçlü backend altyapısına sahip.
 
@@ -50,8 +50,8 @@ php-zip
 
 ### 1. Projeyi Klonlayın
 ```bash
-git clone https://github.com/busrayesilyurtmehmetoglu/kctek-case.git
-cd kctek-case
+git clone https://github.com/busrayesilyurtmehmetoglu/firma3-test-case.git
+cd firma3-test-case
 ```
 
 ### 2. Backend Kurulumu
@@ -73,7 +73,7 @@ php artisan key:generate
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
-DB_DATABASE=kctek_case
+DB_DATABASE=people_management
 DB_USERNAME=your_username
 DB_PASSWORD=your_password
 ```
@@ -266,7 +266,7 @@ npm run test:e2e
 ##  Proje Yapısı
 
 ```
-kctek-case/
+firma3-test-case/
 ├── app/
 │   ├── Console/Commands/     # Artisan komutları
 │   ├── Http/
